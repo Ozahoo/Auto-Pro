@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Техосмотр PRO · четыре пункта техосмотра в Алматы</title>
+<meta name="description" content="Техосмотр легковых, грузовых, автобусов и прицепов. Четыре пункта в Алматы, ночью по записи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECECE8; --paper:#F7F7F4; --ink:#161616; --ink2:#55554F; --line:#D3D3CC;
+  --yellow:#F2C11D; --yellow-d:#D9AA0B; --dark:#1C1D1F; --green:#2E7D4F; --red:#B23A2E;
+  --r:2px; --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:var(--r);border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--yellow);color:#111}
+.btn-y:hover{background:var(--yellow-d)}
+.btn-o{border-color:currentColor;background:transparent}
+.btn-o:hover{background:rgba(255,255,255,.12)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000}
+.btn-line{border-color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.arrow{width:16px;height:10px;flex:none}
+.eyebrow{font-size:13px;color:var(--ink2);margin:0 0 6px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0}
+h3{margin:0;font-weight:700}
+section{padding:92px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head p.lead{max-width:560px;color:var(--ink2);margin:14px 0 0}
+.more{font-weight:600;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.more:hover{color:var(--ink2);border-color:var(--ink2)}
+
+/* header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s,box-shadow .25s;color:#fff}
+header.top.solid{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--yellow);color:#111;border-radius:var(--r);font-size:13px;font-weight:800}
+.nav{display:flex;gap:26px;font-size:14px;font-weight:600}
+.nav a{text-decoration:none;opacity:.85;padding:6px 0;border-bottom:1px solid transparent}
+.nav a:hover{opacity:1;border-color:currentColor}
+.top .btn{padding:10px 16px;font-size:14px}
+.burger{display:none;background:none;border:1px solid currentColor;border-radius:var(--r);padding:8px 10px;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:currentColor;margin:3px 0}
+.mnav{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;align-items:flex-end;background:#222}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.52)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px;padding-top:120px}
+.hero .kicker{font-size:14px;font-weight:600;opacity:.85;margin:0 0 10px}
+.hero h1{font-size:clamp(52px,9.5vw,128px);line-height:.92;font-weight:800;letter-spacing:-.035em;margin:0}
+.hand{font-family:Caveat,cursive;font-weight:600;color:var(--yellow);font-size:clamp(30px,4vw,46px);line-height:1;margin:8px 0 22px;transform:rotate(-2deg);transform-origin:left;display:inline-block}
+.hero .addr{max-width:640px;font-size:16px;opacity:.92;margin:0 0 28px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25);font-size:14px}
+.hero .facts strong{display:block;font-size:22px;font-weight:800}
+.hero .facts span{opacity:.8}
+
+/* prices */
+.prices{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.prices figure{margin:0;position:sticky;top:96px}
+.prices figure img{border-radius:var(--r);aspect-ratio:4/3.4;object-fit:cover;width:100%}
+.prices figcaption{font-size:13px;color:var(--ink2);margin-top:10px}
+.plist{border-top:1px solid var(--ink)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow h3{font-size:20px}
+.prow p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.prow .pr{font-size:24px;font-weight:800;white-space:nowrap}
+.prow .pr small{font-size:15px;font-weight:600;color:var(--ink2)}
+.pnote{background:var(--paper);border-left:3px solid var(--yellow);padding:16px 18px;margin-top:22px;font-size:14px;color:var(--ink2)}
+.pnote b{color:var(--ink)}
+
+/* who */
+.who{background:var(--paper)}
+.who-grid{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.who-panel{min-height:150px}
+.who-panel h3{font-size:22px;margin-bottom:8px}
+.who-panel p{margin:0 0 10px;color:var(--ink2)}
+.who-panel .meta{font-weight:700;color:var(--ink)}
+.who-photo{position:relative}
+.who-photo img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%;transition:opacity .35s}
+.who-photo .tag{position:absolute;left:14px;bottom:14px;background:var(--paper);padding:6px 10px;font-size:12px;font-weight:600;border-radius:var(--r)}
+
+/* checker */
+.check{display:grid;grid-template-columns:5fr 6fr;gap:56px}
+.form{background:var(--paper);padding:28px;border-radius:var(--r);border:1px solid var(--line)}
+.field{margin-bottom:18px}
+.field label,.field .lbl{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:var(--r);cursor:pointer;font-size:14px;font-weight:600}
+.seg button:hover{border-color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=number],input[type=text],select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font:inherit;color:var(--ink)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--yellow-d);outline-offset:2px}
+.verdict{border-top:1px solid var(--ink);padding-top:22px}
+.verdict .sel{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:5px 10px;border-radius:var(--r);margin-bottom:14px}
+.verdict.flash{animation:flash .6s ease}
+@keyframes flash{0%{background:rgba(242,193,29,.35)}100%{background:transparent}}
+.verdict .big{font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.verdict p{color:var(--ink2);margin:0 0 12px}
+.verdict .fine{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:18px 0}
+.verdict .fine div{background:var(--bg);padding:14px}
+.verdict .fine b{display:block;font-size:20px}
+.verdict .fine span{font-size:13px;color:var(--ink2)}
+.src{font-size:12px;color:var(--ink2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:3/4;background:#333;color:#fff}
+.step img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.step::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0,rgba(0,0,0,.25) 55%,rgba(0,0,0,.1) 100%)}
+.step .in{position:absolute;left:0;right:0;bottom:0;padding:20px;z-index:1}
+.step .n{font-size:13px;font-weight:700;color:var(--yellow);margin-bottom:6px}
+.step h3{font-size:20px;line-height:1.2}
+.step p{margin:0;font-size:14px;opacity:.9;max-height:0;overflow:hidden;transition:max-height .4s,margin .4s}
+.step:hover img{transform:scale(1.04)}
+.step:hover p,.step:focus-within p{max-height:200px;margin-top:10px}
+
+/* points */
+.points-bar{display:flex;gap:8px;flex-wrap:wrap}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pt{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);display:grid;grid-template-columns:210px 1fr;overflow:hidden;transition:border-color .2s}
+.pt:hover{border-color:var(--ink)}
+.pt[hidden]{display:none}
+.pt .ph{position:relative;background:#ccc}
+.pt .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pt .body{padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.pt h3{font-size:19px;line-height:1.25}
+.pt .dist{font-size:13px;color:var(--ink2);margin-top:-6px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--ink2)}
+.st.open i{background:var(--green)} .st.open{color:var(--green)}
+.st.closed{color:var(--red)} .st.closed i{background:var(--red)}
+.st.call{color:#8A6A00} .st.call i{background:var(--yellow-d)}
+.hours{font-size:14px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 14px}
+.hours dt{color:var(--ink2)} .hours dd{margin:0;font-weight:600}
+.hours .today{color:var(--ink);font-weight:800}
+.pt .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.pt .acts .btn{padding:10px 14px;font-size:14px}
+.pt .rt{font-size:13px;color:var(--ink2)}
+.pt .rt b{color:var(--ink)}
+.pt .warn{font-size:13px;background:#fff;border:1px solid var(--line);padding:8px 10px}
+.skel{background:#dcdcd6;border-radius:var(--r);height:14px;width:120px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+
+/* dark cta */
+.cta{background:var(--dark);color:#fff;border-radius:var(--r);padding:48px;display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:start}
+.cta h2{font-size:clamp(28px,3.4vw,40px)}
+.cta p{color:#B9B9B2;margin:14px 0 0}
+.cta .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cta label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#ddd}
+.cta input,.cta select{background:#2A2B2E;border-color:#3A3B3F;color:#fff}
+.cta .field{margin-bottom:14px}
+.cta .msg{font-size:13px;color:#B9B9B2;background:#25262A;border:1px solid #3A3B3F;padding:12px;white-space:pre-line;margin:4px 0 16px;min-height:60px}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* reviews */
+.rbar{display:flex;flex-wrap:wrap;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px}
+.rbar div{padding:14px 20px;border-right:1px solid var(--line);font-size:14px}
+.rbar div:last-child{border-right:0}
+.rbar b{font-size:20px;margin-right:6px}
+.rbar .tot{background:var(--ink);color:#fff}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.rtrack-wrap{position:relative}
+.rtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.rtrack::-webkit-scrollbar{display:none}
+.rv{scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.rv .who{background:none;display:flex;gap:12px;align-items:center}
+.rv .av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.rv .nm{font-weight:700;line-height:1.2}
+.rv .dt{font-size:12px;color:var(--ink2)}
+.rv blockquote{margin:0;font-size:15px}
+.rv .br{margin-top:auto;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.rnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:18px;flex-wrap:wrap}
+.rnav .arrows{display:flex;gap:8px}
+.rnav button.ar{width:46px;height:46px;border:1px solid var(--ink);background:transparent;border-radius:var(--r);cursor:pointer;display:grid;place-items:center}
+.rnav button.ar:hover{background:var(--ink);color:#fff}
+.rnav button.ar:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.rnote{font-size:12px;color:var(--ink2)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:4fr 7fr;gap:56px}
+.faq h2{position:sticky;top:96px}
+.qa{border-top:1px solid var(--line)}
+.qa:last-child{border-bottom:1px solid var(--line)}
+.qa button{width:100%;text-align:left;background:none;border:0;padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:700;font-size:16px;cursor:pointer}
+.qa button:hover{color:var(--ink2)}
+.qa button svg{flex:none;transition:transform .25s}
+.qa button[aria-expanded="true"] svg{transform:rotate(180deg)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
+.qa .a>div{overflow:hidden}
+.qa .a.open{grid-template-rows:1fr}
+.qa .a p{margin:0 0 20px;color:var(--ink2);max-width:640px}
+
+/* footer */
+footer{background:var(--ink);color:#C9C9C2;padding:64px 0 100px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 3fr 2fr;gap:40px}
+footer h4{color:#fff;margin:0 0 12px;font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fbot{border-top:1px solid #333;margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.demo{color:var(--yellow);font-weight:700}
+.linkbtn{background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline;font-size:13px}
+.linkbtn:hover{color:#fff}
+
+/* modal */
+dialog{border:0;border-radius:var(--r);padding:0;max-width:640px;width:calc(100% - 32px);color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog .in{padding:28px;max-height:80vh;overflow:auto;font-size:14px}
+dialog h3{font-size:22px;margin-bottom:12px}
+dialog h4{margin:18px 0 6px}
+dialog p{margin:0 0 10px;color:var(--ink2)}
+dialog .x{position:sticky;top:0;float:right;background:var(--ink);color:#fff;border:0;border-radius:var(--r);padding:6px 12px;cursor:pointer}
+
+/* mobile bar */
+.mbar{display:none}
+
+@media (max-width:980px){
+  .nav,.top .btn.hide-m{display:none}
+  .burger{display:block}
+  .mnav.open{display:block;position:fixed;top:68px;left:0;right:0;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);z-index:49;padding:10px 24px 18px}
+  .mnav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700}
+  .prices,.who-grid,.check,.faq,.cta{grid-template-columns:1fr;gap:32px}
+  .prices figure,.faq h2{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .pts{grid-template-columns:1fr}
+  .rtrack{grid-auto-columns:calc((100% - 20px)/2)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .hero .wrap{padding-bottom:96px}
+  .hero .facts{gap:20px}
+  .hero .ctas .btn{flex:1 1 100%;justify-content:center}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .step{aspect-ratio:16/10}
+  .step p{max-height:none;margin-top:8px}
+  .pt{grid-template-columns:1fr}
+  .pt .ph{height:190px}
+  .cta{padding:28px 20px}
+  .cta .row{grid-template-columns:1fr}
+  .rtrack{grid-auto-columns:86%}
+  .rbar div{flex:1 1 50%;border-bottom:1px solid var(--line)}
+  .fgrid{grid-template-columns:1fr}
+  .verdict .fine{grid-template-columns:1fr}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .mbar .btn{justify-content:center;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Техосмотр PRO, наверх"><b>PRO</b>Техосмотр PRO</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#prices">Цены</a>
+      <a href="#check">Нужен ли техосмотр</a>
+      <a href="#how">Как проходит</a>
+      <a href="#points">Пункты</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-y hide-m" href="#" data-wa="Здравствуйте! Хочу пройти техосмотр.">Записаться</a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Меню">
+  <a href="#prices">Цены</a><a href="#check">Нужен ли техосмотр</a><a href="#how">Как проходит</a><a href="#points">Пункты и часы работы</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a>
+</nav>
+
+<main>
+<section class="hero" id="home" style="padding:0">
+  <img class="bg" src="img/hero.jpg" alt="Легковой автомобиль заезжает на линию техосмотра">
+  <div class="wrap">
+    <p class="kicker">Центр технического осмотра в Алматы</p>
+    <h1>Техосмотр PRO</h1>
+    <div class="hand">без лишней волокиты</div>
+    <p class="addr">Немировича-Данченко, 49д · Рыскулова, 166/1 · Райымбека, 50/2 · Рыскулова, 53а/2</p>
+    <div class="ctas">
+      <a class="btn btn-y" href="#" data-wa="Здравствуйте! Хочу пройти техосмотр.">Записаться в WhatsApp
+        <svg class="arrow" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="btn btn-o" href="#points">Какой пункт открыт сейчас</a>
+    </div>
+    <div class="facts">
+      <div><strong>10 000 ₸</strong><span>легковой автомобиль</span></div>
+      <div><strong>9:00-20:00</strong><span>в субботу до 19:00, ночью по записи</span></div>
+      <div><strong>4,9 и 5,0</strong><span>в 2ГИС, 619 оценок по четырём пунктам</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Стоимость</p>
+        <h2>Цены на техосмотр</h2>
+        <p class="lead">Цена зависит от типа транспорта. Одна и та же во всех четырёх пунктах.</p>
+      </div>
+    </div>
+    <div class="prices">
+      <figure>
+        <img src="img/kona.jpg" alt="Кроссовер на тормозном стенде" loading="lazy">
+        <figcaption>Тормозной стенд. Фото из карточки «Техосмотр PRO» в 2ГИС.</figcaption>
+      </figure>
+      <div>
+        <div class="plist">
+          <div class="prow"><div><h3>Легковые автомобили</h3><p>Седаны, хэтчбеки, кроссоверы</p></div><div class="pr">10 000 <small>₸</small></div></div>
+          <div class="prow"><div><h3>Микроавтобусы</h3><p>Пассажирские микроавтобусы</p></div><div class="pr">10 000 <small>₸</small></div></div>
+          <div class="prow"><div><h3>Автобусы</h3><p>Пассажирские</p></div><div class="pr">12 000 <small>₸</small></div></div>
+          <div class="prow"><div><h3>Грузовые</h3><p>Грузовые автомобили</p></div><div class="pr">15 000 <small>₸</small></div></div>
+          <div class="prow"><div><h3>Прицеп легковой</h3><p>К легковому автомобилю</p></div><div class="pr">5 000 <small>₸</small></div></div>
+          <div class="prow"><div><h3>Прицеп грузовой</h3><p>Прицеп к грузовому автомобилю</p></div><div class="pr">7 000 <small>₸</small></div></div>
+        </div>
+        <div class="pnote"><b>Точную сумму назовём по телефону до приезда.</b> Цены из карточки компании в 2ГИС, обновлены 2 июня 2026. Оплата картой, наличными, по QR-коду, переводом или по счёту для компаний.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="who">
+  <div class="wrap who-grid">
+    <div>
+      <p class="eyebrow">Кто к нам приезжает</p>
+      <h2>Частные машины, такси и целые автопарки</h2>
+      <div class="chips" role="group" aria-label="Тип клиента" id="whoChips"></div>
+      <div class="who-panel" id="whoPanel" aria-live="polite"></div>
+    </div>
+    <div class="who-photo">
+      <img id="whoImg" src="img/line2.jpg" alt="Автомобиль на линии техосмотра" loading="lazy">
+      <span class="tag" id="whoTag">Немировича-Данченко, 49д</span>
+    </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap check">
+    <div>
+      <p class="eyebrow">Проверка за полминуты</p>
+      <h2>Нужен ли вашей машине техосмотр в 2026 году</h2>
+      <p class="lead" style="color:var(--ink2);margin-top:14px">Выберите тип транспорта и год выпуска. Ответ по действующим правилам, но окончательно срок подскажет мастер.</p>
+      <div class="form" style="margin-top:24px">
+        <div class="field">
+          <span class="lbl">Как используете машину</span>
+          <div class="seg" id="ckType">
+            <button type="button" data-v="own" aria-pressed="true">Личный легковой</button>
+            <button type="button" data-v="taxi" aria-pressed="false">Такси или для бизнеса</button>
+            <button type="button" data-v="heavy" aria-pressed="false">Грузовой, автобус, прицеп</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ckYear">Год выпуска</label>
+          <input type="number" id="ckYear" inputmode="numeric" min="1960" max="2026" placeholder="Например, 2015">
+        </div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Как проходит техосмотр</p>
+        <h2>Четыре шага от ворот до линии</h2>
+        <p class="lead">По отзывам клиентов, вся процедура занимает от 10 до 20 минут, если машина в порядке.</p>
+      </div>
+      <a class="more" href="#faq">Что проверяют на линии</a>
+    </div>
+    <div class="steps">
+      <article class="step" tabindex="0">
+        <img src="img/raiymbek.jpg" alt="Въезд на пункт техосмотра на Райымбека" loading="lazy">
+        <div class="in"><div class="n">Шаг 1</div><h3>Заезжаете и отдаёте техпаспорт</h3><p>Мастер сверяет документы. Если срок техосмотра ещё не подошёл, вам об этом скажут.</p></div>
+      </article>
+      <article class="step" tabindex="0">
+        <img src="img/line2.jpg" alt="Мастер осматривает машину перед линией" loading="lazy">
+        <div class="in"><div class="n">Шаг 2</div><h3>Осмотр снаружи и комплектность</h3><p>Смотрят машину, аптечку, знак аварийной остановки и огнетушитель. О недочётах предупредят до линии.</p></div>
+      </article>
+      <article class="step" tabindex="0">
+        <img src="img/line.jpg" alt="Линия техосмотра со смотровой ямой" loading="lazy">
+        <div class="in"><div class="n">Шаг 3</div><h3>Линия: тормоза, свет, рулевое</h3><p>Проверяют тормоза на стенде, рулевое управление, фары, колёса и шины, стёкла и дворники, выхлоп.</p></div>
+      </article>
+      <article class="step" tabindex="0">
+        <img src="img/ryskulova53.jpg" alt="Бокс техосмотра на Рыскулова, 53а/2" loading="lazy">
+        <div class="in"><div class="n">Шаг 4</div><h3>Результат и следующий срок</h3><p>Если всё исправно, техосмотр оформляют. Если нет, скажут, что исправить: на повторную проверку есть 10 дней.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="points">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Адреса и часы работы</p>
+        <h2>Четыре пункта в Алматы</h2>
+        <p class="lead">Статус считается по времени Алматы. В воскресенье все пункты закрыты.</p>
+      </div>
+      <div class="points-bar" role="group" aria-label="Фильтр пунктов" id="ptFilter">
+        <button class="chip" data-f="all" aria-pressed="true">Все</button>
+        <button class="chip" data-f="open" aria-pressed="false">Открыто сейчас</button>
+        <button class="chip" data-f="night" aria-pressed="false">Ночью по записи</button>
+      </div>
+    </div>
+    <div class="pts" id="pts"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta" id="remind">
+      <div>
+        <h2>Напомним, когда подойдёт следующий техосмотр</h2>
+        <p>Клиенты в отзывах чаще всего хвалят именно это: мастер сам звонит, когда срок на исходе. Оставьте месяц и пункт, сообщение уйдёт в WhatsApp.</p>
+      </div>
+      <form id="remForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="rName">Как к вам обращаться</label><input type="text" id="rName" placeholder="Имя" autocomplete="given-name"></div>
+          <div class="field"><label for="rCar">Машина</label><input type="text" id="rCar" placeholder="Например, Hyundai Accent"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="rMonth">Когда заканчивается техосмотр</label><select id="rMonth"></select></div>
+          <div class="field"><label for="rPoint">Удобный пункт</label><select id="rPoint"></select></div>
+        </div>
+        <div class="msg" id="rMsg"></div>
+        <div class="btns">
+          <button class="btn btn-y" type="submit">Отправить в WhatsApp</button>
+          <a class="btn btn-o" href="tel:+77476038087">Позвонить</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Что пишут в 2ГИС</p>
+        <h2>Отзывы клиентов</h2>
+      </div>
+      <a class="more" href="https://2gis.kz/almaty/firm/70000001032139361/tab/reviews" target="_blank" rel="noopener">Все отзывы в 2ГИС</a>
+    </div>
+    <div class="rbar">
+      <div class="tot"><b>619</b>оценок в 2ГИС</div>
+      <div><b>5,0</b>Немировича-Данченко</div>
+      <div><b>5,0</b>Рыскулова, 166/1</div>
+      <div><b>4,9</b>Райымбека, 50/2</div>
+      <div><b>4,9</b>Рыскулова, 53а/2</div>
+    </div>
+    <div class="rchips" id="rChips" role="group" aria-label="Темы отзывов"></div>
+    <div class="rtrack-wrap"><div class="rtrack" id="rTrack"></div></div>
+    <div class="rnav">
+      <span class="rnote">Тексты из 2ГИС, приведены с сокращениями. Подтверждённые рейтинги на 5 декабря 2026.</span>
+      <div class="arrows">
+        <button class="ar" id="rPrev" aria-label="Предыдущие отзывы"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M16 5H2M6 1L2 5l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <button class="ar" id="rNext" aria-label="Следующие отзывы"><svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M0 5h14M10 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Частые вопросы</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#home" style="color:#fff"><b>PRO</b>Техосмотр PRO</a>
+        <p style="margin:14px 0 0">«Более 25 лет с вами», как пишет о себе компания. Техосмотр легковых, грузовых, автобусов и прицепов.</p>
+      </div>
+      <div>
+        <h4>Пункты и телефоны</h4>
+        <ul id="fPts"></ul>
+      </div>
+      <div>
+        <h4>Связаться</h4>
+        <ul>
+          <li><a href="#" data-wa="Здравствуйте! Хочу пройти техосмотр.">WhatsApp для записи</a></li>
+          <li><a href="mailto:2474756@mail.ru">2474756@mail.ru</a></li>
+          <li><button class="linkbtn" data-dlg="privacy">Политика конфиденциальности</button></li>
+          <li><button class="linkbtn" data-dlg="terms">Условия использования</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div><span class="demo">Демо-версия, не официальный сайт.</span> Данные и фото из открытых карточек «Техосмотр PRO» в 2ГИС на 5 декабря 2026.</div>
+      <div>Правила техосмотра по материалам <a href="https://newtimes.kz/obshchestvo/225005-tekhosmotr-v-kazakhstane-v-2026-godu-komu-nuzhen-skolko-stoit-i-kak-proiti" target="_blank" rel="noopener" style="text-decoration:underline">newtimes.kz</a></div>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn btn-y" href="#" data-wa="Здравствуйте! Хочу пройти техосмотр.">WhatsApp</a>
+  <a class="btn btn-line" href="#points">Пункты рядом</a>
+</div>
+
+<dialog id="privacy"><div class="in">
+  <button class="x" data-close>Закрыть</button>
+  <h3>Политика конфиденциальности</h3>
+  <p>Документ составлен в соответствии с Законом Республики Казахстан «О персональных данных и их защите». Это демо-версия: перед запуском сайта владелец указывает свои реквизиты.</p>
+  <h4>Какие данные мы получаем</h4>
+  <p>Сайт ничего не отправляет на сервер и не хранит ваши данные. Имя, марка машины и месяц из формы остаются в вашем браузере и только подставляются в текст сообщения WhatsApp. Сообщение вы отправляете сами.</p>
+  <h4>Зачем</h4>
+  <p>Чтобы записать вас на техосмотр, напомнить о следующем сроке и ответить на вопросы.</p>
+  <h4>Передача третьим лицам</h4>
+  <p>Мы не передаём ваши данные третьим лицам, кроме случаев, предусмотренных законом. Переписка в WhatsApp регулируется правилами WhatsApp.</p>
+  <h4>Cookies</h4>
+  <p>Сайт не использует рекламные cookies и счётчики. Шрифты загружаются с серверов Google Fonts.</p>
+  <h4>Ваши права</h4>
+  <p>Вы можете попросить удалить переписку и данные о записи, написав нам в WhatsApp или на 2474756@mail.ru.</p>
+</div></dialog>
+<dialog id="terms"><div class="in">
+  <button class="x" data-close>Закрыть</button>
+  <h3>Условия использования</h3>
+  <p>Сайт носит информационный характер и не является публичной офертой. Цены взяты из карточки компании в 2ГИС и уточняются по телефону до приезда.</p>
+  <p>Ответ в блоке «Нужен ли техосмотр» составлен по открытым материалам о правилах 2026 года и не заменяет консультацию мастера.</p>
+  <p>Эта страница является демо-версией и не является официальным сайтом «Техосмотр PRO».</p>
+</div></dialog>
+
+<script>
+const WA = '77476038087';
+const waLink = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+/* header */
+const hdr = document.getElementById('top');
+const onScroll = () => hdr.classList.toggle('solid', scrollY > innerHeight * 0.6 || mnav.classList.contains('open'));
+const burger = document.getElementById('burger'), mnav = document.getElementById('mnav');
+burger.onclick = () => { const o = mnav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); onScroll(); };
+mnav.querySelectorAll('a').forEach(a => a.onclick = () => { mnav.classList.remove('open'); burger.setAttribute('aria-expanded', false); onScroll(); });
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* who */
+const WHO = [
+  {k:'Личные авто', img:'img/line2.jpg', tag:'Немировича-Данченко, 49д', h:'Личный легковой автомобиль', t:'Можно приехать в любой из четырёх пунктов или заранее написать в WhatsApp. Возьмите техпаспорт.', m:'10 000 ₸'},
+  {k:'Такси', img:'img/line.jpg', tag:'Рыскулова, 166/1', h:'Такси', t:'Такси проходят техосмотр каждые 6 месяцев. Чтобы не пропустить срок, оставьте номер: мастер напомнит, когда пора.', m:'10 000 ₸, раз в полгода'},
+  {k:'Компании и автопарки', img:'img/raiymbek.jpg', tag:'Райымбека, 50/2', h:'Компании и автопарки', t:'Оплата по счёту через банк. Напишите, сколько машин и каких категорий, мастер подскажет удобное время.', m:'Цена по категории каждой машины'},
+  {k:'Грузовые', img:'img/sign.jpg', tag:'Рыскулова, 53а/2', h:'Грузовые автомобили', t:'На въезде в бокс на Рыскулова, 53а/2 висят знаки ограничения высоты 3,6 и 4 м. Перед поездкой позвоните, подскажем пункт под ваши габариты.', m:'15 000 ₸'},
+  {k:'Автобусы и микроавтобусы', img:'img/ryskulova53.jpg', tag:'Рыскулова, 53а/2', h:'Автобусы и микроавтобусы', t:'Для перевозчиков удобно записаться на ночное время: пункт на Немировича-Данченко работает с понедельника по субботу круглосуточно по предварительному звонку.', m:'Автобус 12 000 ₸, микроавтобус 10 000 ₸'},
+  {k:'Прицепы', img:'img/kona.jpg', tag:'Тормозной стенд', h:'Прицепы', t:'Цена прицепа считается отдельно от машины. Если приезжаете вместе, скажите об этом при записи.', m:'Легковой 5 000 ₸, грузовой 7 000 ₸'}
+];
+const wc = document.getElementById('whoChips'), wp = document.getElementById('whoPanel'), wi = document.getElementById('whoImg'), wt = document.getElementById('whoTag');
+function setWho(i){
+  [...wc.children].forEach((b,j)=>b.setAttribute('aria-pressed', i===j));
+  const w = WHO[i];
+  wp.innerHTML = `<h3>${w.h}</h3><p>${w.t}</p><p class="meta">${w.m}</p>`;
+  if (!wi.src.endsWith(w.img)) { wi.style.opacity = 0; setTimeout(()=>{ wi.src = w.img; wi.onload = ()=> wi.style.opacity = 1; }, 180); }
+  wt.textContent = w.tag;
+}
+WHO.forEach((w,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=w.k; b.onclick=()=>setWho(i); wc.appendChild(b); });
+setWho(0);
+
+/* checker */
+let ckType = 'own';
+const ckYear = document.getElementById('ckYear'), vd = document.getElementById('verdict');
+document.querySelectorAll('#ckType button').forEach(b => b.onclick = () => {
+  ckType = b.dataset.v; document.querySelectorAll('#ckType button').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderCk(); vd.classList.remove('flash'); void vd.offsetWidth; vd.classList.add('flash'); if (vd.getBoundingClientRect().top > innerHeight - 120) vd.scrollIntoView({behavior:'smooth', block:'start'});
+});
+ckYear.oninput = renderCk;
+function renderCk(){
+  const y = parseInt(ckYear.value, 10);
+  const fine = `<div class="fine"><div><b>21 625 ₸</b><span>штраф за езду без техосмотра (5 МРП)</span></div><div><b>86 500 ₸</b><span>повторно в течение года (20 МРП)</span></div></div>`;
+  const book = `<a class="btn btn-ink" href="${waLink('Здравствуйте! Хочу пройти техосмотр.'+(y?' Машина '+y+' года.':''))}" target="_blank" rel="noopener">Записаться в WhatsApp</a>`;
+  let h = '';
+  if (ckType === 'taxi') {
+    h = `<p class="big">Да, каждые 6 месяцев</p><p>${y?'Машина '+y+' года, но для такси возраст не важен. ':''}Такси и легковые машины, которые работают в бизнесе, проходят техосмотр дважды в год. Следующий раз нужно будет приехать через полгода после этого.</p>${fine}${book}`;
+  } else if (ckType === 'heavy') {
+    h = `<p class="big">Да, техосмотр обязателен</p><p>${y?'Для транспорта '+y+' года ':'Для грузовиков, автобусов и прицепов '}периодичность зависит от вида и назначения. Напишите в WhatsApp, мастер скажет точный срок по вашей машине. Цены: грузовой 15 000 ₸, автобус 12 000 ₸, прицеп от 5 000 ₸.</p>${fine}${book}`;
+  } else if (!y || y < 1960 || y > 2026) {
+    h = `<p class="big">Укажите год выпуска</p><p>Для личных легковых машин всё решает возраст автомобиля.</p><div class="skel" style="width:70%;margin:18px 0 10px"></div><div class="skel" style="width:45%"></div>`;
+  } else if (y >= 2020) {
+    h = `<p class="big">В 2026 году техосмотр не нужен</p><p>Личные легковые машины ${y} года выпуска пока освобождены от техосмотра. Если машина работает в такси или в бизнесе, правило другое.</p><p class="src">Когда машина станет старше, напомним о сроке, если оставите номер в блоке ниже.</p>`;
+  } else {
+    h = `<p class="big">Да, раз в год</p><p>Личные легковые машины 2019 года выпуска и старше проходят техосмотр ежегодно. Ваша машина ${y} года.</p>${fine}${book}`;
+  }
+  const labels={own:'Личный легковой',taxi:'Такси или для бизнеса',heavy:'Грузовой, автобус, прицеп'};
+  vd.innerHTML = `<span class="sel">${labels[ckType]}${y&&y>=1960&&y<=2026?', '+y+' год':''}</span>` + h + `<p class="src" style="margin-top:16px">По правилам на 2026 год, материалы newtimes.kz. Окончательный срок подскажет мастер.</p>`;
+}
+renderCk();
+
+/* points */
+const PTS = [
+  {id:'9429940001465665', name:'Немировича-Данченко, 49д', dist:'Алатауский район', tel:'+77476038087', telH:'+7 747 603 80 87', rate:'5,0', cnt:111, img:'img/line2.jpg',
+   wk:[[0,24],[0,24],[0,24],[0,24],[0,24],[0,24],null], night:true, note:'Круглосуточно по предварительному звонку'},
+  {id:'70000001019977703', name:'Рыскулова, 166/1', dist:'Алатауский район', tel:'+77475977831', telH:'+7 747 597 78 31', rate:'5,0', cnt:225, img:'img/line.jpg',
+   wk:[[9,20],[9,20],[9,20],[9,20],[9,20],[9,19],null]},
+  {id:'70000001032139361', name:'Райымбека, 50/2', dist:'Медеуский район', tel:'+77753243249', telH:'+7 775 324 32 49', rate:'4,9', cnt:209, img:'img/raiymbek.jpg',
+   wk:[[9,20],[9,20],[9,20],[9,20],[9,20],[9,19],null]},
+  {id:'70000001032139324', name:'Рыскулова, 53а/2', dist:'Жетысуский район', tel:'+77071819007', telH:'+7 707 181 90 07', rate:'4,9', cnt:74, img:'img/ryskulova53.jpg',
+   wk:[[9,20],[9,20],[9,20],[9,20],[9,20],[9,19],null], warn:'Высота въезда в бокс ограничена знаками 3,6 и 4 м.'}
+];
+const DAYS = ['в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу','в воскресенье'];
+function almatyNow(){ const d = new Date(Date.now() + 5*3600e3); return {day:(d.getUTCDay()+6)%7, h:d.getUTCHours()+d.getUTCMinutes()/60}; }
+function status(p){
+  const n = almatyNow(), t = p.wk[n.day];
+  if (t && n.h >= t[0] && n.h < t[1]) return p.night ? {c:'call', s:'Открыто, по звонку', o:true} : {c:'open', s:'Открыто до '+t[1]+':00', o:true};
+  if (t && n.h < t[0]) return {c:'closed', s:'Закрыто, откроется в '+t[0]+':00', o:false};
+  for (let k=1;k<=7;k++){ const d=(n.day+k)%7, w=p.wk[d];
+    if (false) return {c:'closed', s:'Закрыто, откроется в '+t[0]+':00', o:false};
+    if (w) return {c:'closed', s:'Закрыто, откроется '+(k===1?'завтра':DAYS[d])+' в '+String(w[0]).padStart(2,'0')+':00', o:false}; }
+}
+function fmtHours(p){
+  const n = almatyNow();
+  const groups = p.night ? [['Пн-Сб','00:00-24:00',[0,1,2,3,4,5]],['Вс','выходной',[6]]] : [['Пн-Пт','9:00-20:00',[0,1,2,3,4]],['Сб','9:00-19:00',[5]],['Вс','выходной',[6]]];
+  return groups.map(g=>{ const cls = g[2].includes(n.day)?' class="today"':''; return `<dt${cls}>${g[0]}</dt><dd${cls}>${g[1]}</dd>`; }).join('');
+}
+const ptsEl = document.getElementById('pts');
+ptsEl.innerHTML = PTS.map(()=>`<div class="pt"><div class="ph"></div><div class="body"><div class="skel" style="width:60%;height:20px"></div><div class="skel"></div><div class="skel" style="width:80%"></div></div></div>`).join('');
+let ptFilter = 'all';
+function renderPts(){
+  ptsEl.innerHTML = PTS.map(p=>{
+    const s = status(p);
+    const show = ptFilter==='all' || (ptFilter==='open' && s.o) || (ptFilter==='night' && p.night);
+    return `<article class="pt"${show?'':' hidden'}>
+      <div class="ph"><img src="${p.img}" alt="Пункт техосмотра, ${p.name}" loading="lazy"></div>
+      <div class="body">
+        <h3>${p.name}</h3><div class="dist">${p.dist}</div>
+        <span class="st ${s.c}"><i></i>${s.s}</span>
+        <dl class="hours">${fmtHours(p)}</dl>
+        ${p.note?`<div class="rt">${p.note}</div>`:''}
+        ${p.warn?`<div class="warn">${p.warn}</div>`:''}
+        <div class="rt"><b>${p.rate}</b> в 2ГИС, ${p.cnt} оценок</div>
+        <div class="acts">
+          <a class="btn btn-ink" href="tel:${p.tel}">${p.telH}</a>
+          <a class="btn btn-line" href="https://2gis.kz/almaty/firm/${p.id}" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+        </div>
+      </div></article>`;
+  }).join('');
+  if (![...ptsEl.children].some(c=>!c.hidden)) ptsEl.insertAdjacentHTML('beforeend', `<p style="grid-column:1/-1;color:var(--ink2)">Сейчас все пункты закрыты. На Немировича-Данченко, 49д можно договориться о ночном времени по телефону +7 747 603 80 87.</p>`);
+}
+setTimeout(renderPts, 250); setInterval(renderPts, 60000);
+document.querySelectorAll('#ptFilter .chip').forEach(b=>b.onclick=()=>{ ptFilter=b.dataset.f; document.querySelectorAll('#ptFilter .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderPts(); });
+document.getElementById('fPts').innerHTML = PTS.map(p=>`<li>${p.name}<br><a href="tel:${p.tel}">${p.telH}</a></li>`).join('');
+
+/* reminder */
+const MONTHS = ['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+const MN = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const rMonth = document.getElementById('rMonth'), rPoint = document.getElementById('rPoint');
+rMonth.innerHTML = '<option value="">Не помню, подскажите</option>' + (()=>{ const now=new Date(); let o=''; for(let i=0;i<12;i++){ const d=new Date(now.getFullYear(), now.getMonth()+i, 1); o+=`<option value="${d.getMonth()}|${d.getFullYear()}">${MN[d.getMonth()]} ${d.getFullYear()}</option>`; } return o; })();
+rPoint.innerHTML = '<option value="">Любой</option>' + PTS.map(p=>`<option>${p.name}</option>`).join('');
+const rName=document.getElementById('rName'), rCar=document.getElementById('rCar'), rMsg=document.getElementById('rMsg');
+function remText(){
+  const m = rMonth.value ? rMonth.value.split('|') : null;
+  let t = 'Здравствуйте!' + (rName.value.trim()? ' Меня зовут ' + rName.value.trim() + '.' : '');
+  t += '\nНапомните, пожалуйста, о техосмотре' + (rCar.value.trim()? ' для ' + rCar.value.trim() : '') + '.';
+  t += m ? '\nСрок заканчивается в ' + MONTHS[+m[0]] + ' ' + m[1] + '.' : '\nНе помню, когда заканчивается срок, подскажите.';
+  if (rPoint.value) t += '\nУдобный пункт: ' + rPoint.value + '.';
+  return t;
+}
+[rName,rCar,rMonth,rPoint].forEach(e=>e.addEventListener('input',()=>rMsg.textContent=remText()));
+rMsg.textContent = remText();
+document.getElementById('remForm').onsubmit = e => { e.preventDefault(); window.open(waLink(remText()), '_blank', 'noopener'); };
+
+/* reviews */
+const RV = [
+  {n:'Сергей Л.', d:'27 октября 2026', b:'Немировича-Данченко, 49д', g:['честно','объясняют'], t:'Прежде чем заехать, специалист предупреждает, что при проверке ведётся видеонаблюдение, затем проверяет авто визуально, после чего осматривает аптечку, аварийный знак и огнетушитель. Указывает на недостатки… Всё по-честному!'},
+  {n:'Lyubov Alexandrovna', d:'18 июня 2025', b:'Райымбека, 50/2', g:['быстро','вежливо'], t:'Часто проезжала мимо, а когда дело коснулось проходить техосмотр, приехала: всё быстро, чётко, без всякой лишней волокиты, по времени заняло буквально минут 10, не более.'},
+  {n:'Павел Петров', d:'3 сентября 2025', b:'Немировича-Данченко, 49д', g:['без очереди','напоминают','цена'], t:'Хороший центр ТО, практически никогда не бывает очереди, обслуживает быстро и цена адекватная. И самое главное, заблаговременно оповещают о необходимости пройти техосмотр.'},
+  {n:'Айгуль Абдуллаева', d:'22 сентября 2023', b:'Рыскулова, 53а/2', g:['напоминают','объясняют'], t:'Ребята приветливые, всё чётко и ясно объясняют, без нервов. Кстати, напомнили мне о том, что мне необходимо пройти техосмотр. Оказалось очень удобно.'},
+  {n:'Ульяна', d:'30 апреля 2025', b:'Райымбека, 50/2', g:['честно','вежливо'], t:'Внимательно посмотрели документы, оказалось, что срок техосмотра не подошёл. Очень вежливое и внимательное отношение.'},
+  {n:'Серик Ш.', d:'29 августа 2026', b:'Немировича-Данченко, 49д', g:['цена','объясняют'], t:'Цены ниже, чем у всех. Прибор замера экологии откалиброван. Много места для парковки, если приехал раньше. Мастер без понтов, где надо помогает, на все вопросы отвечает спокойно.'},
+  {n:'denis denis', d:'14 октября 2026', b:'Райымбека, 50/2', g:['быстро'], t:'В течение 15-20 мин и всё готово.'},
+  {n:'Zhanna', d:'19 февраля 2025', b:'Райымбека, 50/2', g:['быстро'], t:'Всё оперативно проверили, документы выписали, прям отличное место и качественная работа.'},
+  {n:'Kazakh Jalayir', d:'28 июля 2026', b:'Райымбека, 50/2', g:['быстро','вежливо'], t:'Всё чётко, быстро, персонал отзывчивый и хороший. Тамаша, тез жасап берді.'}
+];
+const TAGS = ['все','быстро','без очереди','напоминают','объясняют','вежливо','честно','цена'];
+const rTrack = document.getElementById('rTrack'), rChips = document.getElementById('rChips');
+let rTag = 'все';
+function renderRv(){
+  const list = RV.filter(r => rTag==='все' || r.g.includes(rTag));
+  rTrack.innerHTML = list.map(r=>`<article class="rv"><div class="who"><div class="av">${r.n[0].toUpperCase()}</div><div><div class="nm">${r.n}</div><div class="dt">${r.d}, 2ГИС</div></div></div><blockquote>${r.t}</blockquote><div class="br">${r.b}</div></article>`).join('');
+  rTrack.scrollLeft = 0; arrows();
+}
+TAGS.forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=t; b.setAttribute('aria-pressed', t===rTag); b.onclick=()=>{ rTag=t; [...rChips.children].forEach(x=>x.setAttribute('aria-pressed', x===b)); renderRv(); }; rChips.appendChild(b); });
+const rPrev=document.getElementById('rPrev'), rNext=document.getElementById('rNext');
+function arrows(){ rPrev.disabled = rTrack.scrollLeft < 5; rNext.disabled = rTrack.scrollLeft + rTrack.clientWidth >= rTrack.scrollWidth - 5; }
+const step = () => (rTrack.firstElementChild ? rTrack.firstElementChild.getBoundingClientRect().width + 20 : 300);
+rPrev.onclick = () => rTrack.scrollBy({left:-step(), behavior:'smooth'});
+rNext.onclick = () => rTrack.scrollBy({left: step(), behavior:'smooth'});
+rTrack.addEventListener('scroll', arrows, {passive:true}); addEventListener('resize', arrows);
+renderRv();
+
+/* faq */
+const FAQ = [
+  ['Какие документы взять с собой?', 'Свидетельство о регистрации транспортного средства (техпаспорт). Правила допускают и электронный документ из сервиса цифровых документов.'],
+  ['Сколько длится техосмотр?', 'По отзывам клиентов, от 10 до 20 минут, если машина исправна и очереди нет.'],
+  ['Сколько стоит?', 'Легковой автомобиль и микроавтобус 10 000 ₸, автобус 12 000 ₸, грузовой 15 000 ₸, прицеп 5 000 ₸ или 7 000 ₸. Цены из 2ГИС на июнь 2026, точную сумму скажут по телефону.'],
+  ['Можно пройти ночью?', 'Да, по предварительному звонку. Пункт на Немировича-Данченко, 49д с понедельника по субботу принимает круглосуточно, если договориться заранее: +7 747 603 80 87.'],
+  ['Вы работаете в воскресенье?', 'Нет. В воскресенье закрыты все четыре пункта. В будни с 9:00 до 20:00, в субботу с 9:00 до 19:00.'],
+  ['Что проверяют на линии?', 'Тормозную систему, рулевое управление, фары и фонари, колёса и шины, стёкла и стеклоочистители, соответствие номеров документам. Перед линией мастер смотрит аптечку, знак аварийной остановки и огнетушитель.'],
+  ['Что будет, если машина не пройдёт?', 'Мастер скажет, что исправить. Неисправности нужно устранить и приехать на повторную проверку в течение 10 календарных дней. До этого ездить на машине нельзя.'],
+  ['Какой штраф за просроченный техосмотр?', '5 МРП, это 21 625 ₸. Если повторно в течение года, 20 МРП, это 86 500 ₸.'],
+  ['Как оплатить?', 'Картой, наличными, по QR-коду, переводом с карты. Компании могут оплатить по счёту через банк.']
+];
+const chev = '<svg width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="1.8"/></svg>';
+document.getElementById('faqList').innerHTML = FAQ.map((q,i)=>`<div class="qa"><button aria-expanded="false" aria-controls="qa${i}">${q[0]}${chev}</button><div class="a" id="qa${i}"><div><p>${q[1]}</p></div></div></div>`).join('');
+document.querySelectorAll('.qa button').forEach(b=>b.onclick=()=>{ const o=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',!o); b.nextElementSibling.classList.toggle('open',!o); });
+
+/* dialogs */
+document.querySelectorAll('[data-dlg]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.dlg).showModal());
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d) d.close(); }));
+</script>
+</body>
+</html>
